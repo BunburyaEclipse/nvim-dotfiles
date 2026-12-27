@@ -1062,5 +1062,17 @@ do
   require 'custom.plugins'
 end
 
+local starter = require 'mini.starter'
+
+starter.setup {
+  header = require 'custom.logo',
+  items = {
+    { name = 'Abrir archivo', action = 'Telescope find_files', section = '' },
+  },
+  footer = 'Dart Frog Poison NVIM - By Bunburya Eclipse',
+}
+
+vim.api.nvim_set_hl(0, 'MiniStarterHeader', { fg = '#1e90ff', bold = true })
+
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
