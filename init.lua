@@ -414,8 +414,18 @@ do
       { '<leader>t', group = '[T]oggle' },
       { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } }, -- Enable gitsigns recommended keymaps first
       { 'gr', group = 'LSP Actions', mode = { 'n' } },
+      { '<leader>ñ', group = 'Miscellaneous', mode = { 'n' } },
     },
   }
+
+
+vim.keymap.set('n', '<leader>ñm', '<cmd>messages<cr>', {
+  desc = 'Show messages',
+})
+
+vim.keymap.set('n', '<leader>ñr', '<cmd>checkhealth<cr>', {
+  desc = 'Check health',
+})
 
   -- [[ Colorscheme ]]
   -- You can easily change to a different colorscheme.
