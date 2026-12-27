@@ -466,21 +466,21 @@ do
   -- - sr)'  - [S]urround [R]eplace [)] [']
   require('mini.surround').setup()
 
-  -- Simple and easy statusline.
-  --  You could remove this setup call if you don't like it,
-  --  and try some other statusline plugin
-  local statusline = require 'mini.statusline'
-  -- Set `use_icons` to true if you have a Nerd Font
-  statusline.setup { use_icons = vim.g.have_nerd_font }
-
-  -- You can configure sections in the statusline by overriding their
-  -- default behavior. For example, here we set the section for
-  -- cursor location to LINE:COLUMN
-  ---@diagnostic disable-next-line: duplicate-set-field
-  statusline.section_location = function() return '%2l:%-2v' end
-
-  -- ... and there is more!
-  --  Check out: https://github.com/nvim-mini/mini.nvim
+  vim.pack.add { gh 'nvim-lualine/lualine.nvim', gh 'nvim-tree/nvim-web-devicons' }
+  require('lualine').setup {
+    options = {
+      theme = 'horizon',
+    },
+    sections = {
+      lualine_a = { 'mode' },
+      lualine_b = { 'branch' },
+      lualine_c = { 'filename' },
+      lualine_d = { 'buffers' },
+      lualine_w = { 'lsp_status' },
+      lualine_y = { 'progress' },
+      lualine_z = { 'tabs' },
+    },
+  }
 end
 
 -- ============================================================
@@ -726,19 +726,34 @@ do
   --  See `:help lsp-config` for information about keys and how to configure
   ---@type table<string, vim.lsp.Config>
   local servers = {
-    -- clangd = {},
-    -- gopls = {},
-    -- pyright = {},
-    -- tsc = {},
-    --
-    -- Some languages (like rust) have entire language plugins that can be useful:
-    --    https://github.com/mrcjkb/rustaceanvim
-    --
-    -- But for many setups, the LSP (`rust_analyzer`) will work just fine
-    -- rust_analyzer = {},
-
+    -- PERSONALES
+    tailwindcss = {},
+    cssls = {},
+    astro = {},
+    rust_analyzer = {},
+    html = {},
+    jsonls = {},
+    intelephense = {},
+    sqlls = {},
+    bashls = {},
+    vue_ls = {},
+    ts_ls = {
+      init_options = {
+        plugins = {
+          {
+            name = '@vue/typescript-plugin',
+            location = vim.fn.stdpath 'data' .. '/mason/packages/vue-language-server/node_modules/@vue/language-server',
+            languages = { 'vue' },
+          },
+        },
+      },
+      filetypes = { 'javascript', 'javascriptreact', 'typescript', 'typescriptreact', 'vue' },
+    }, -- END PERSONALES
+    clangd = {},
+    gopls = {},
+    pyright = {},
+    tsc = {},
     stylua = {}, -- Used to format Lua code
-
     -- Special Lua Config, as recommended by neovim help docs
     lua_ls = {
       on_init = function(client)
@@ -873,7 +888,7 @@ do
       ['<C-space>'] = { 'show', 'show_documentation', 'hide_documentation' },
       ['<C-e>'] = { 'hide', 'fallback' },
       -- Aceptar
-      ['<C-Enter>'] = { 'select_and_accept', 'fallback_to_mappings' },
+      ['<Enter>'] = { 'select_and_accept', 'fallback_to_mappings' },
       -- Navegar
       ['<C-j>'] = { 'select_next', 'fallback_to_mappings' },
       ['<C-k>'] = { 'select_prev', 'fallback_to_mappings' },
@@ -893,18 +908,22 @@ do
     },
 
     completion = {
+      ghost_text = {
+        enabled = true,
+        show_with_selection = true,
+      },
       menu = {
-          border = 'padded',
-            draw = {
-              padding = {1, 10},
-              gap = 1,
-              columns = {
-                  { 'kind_icon' },
-                  { 'label', 'label_description', gap = 1 },
-                  { 'kind' },
-                  { 'source_name' },
-              },
-        }
+        border = 'padded',
+        draw = {
+          padding = { 1, 10 },
+          gap = 1,
+          columns = {
+            { 'kind_icon' },
+            { 'label', 'label_description', gap = 1 },
+            { 'kind' },
+            { 'source_name' },
+          },
+        },
       },
       -- By default, you may press `<c-space>` to show the documentation.
       -- Optionally, set `auto_show = true` to show the documentation after a delay.
@@ -926,7 +945,7 @@ do
     fuzzy = { implementation = 'lua' },
 
     -- Shows a signature help window while you type arguments for a function
-    signature = { enabled = true }
+    signature = { enabled = true },
   }
 end
 
@@ -1030,6 +1049,7 @@ do
   -- require 'custom.plugins.ui'
   -- require 'custom.plugins.git'
   require 'custom.options'
+  require 'custom.plugins'
 end
 
 -- The line beneath this is called `modeline`. See `:help modeline`
