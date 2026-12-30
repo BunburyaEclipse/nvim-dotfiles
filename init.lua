@@ -418,14 +418,13 @@ do
     },
   }
 
+  vim.keymap.set('n', '<leader>ñm', '<cmd>messages<cr>', {
+    desc = 'Show messages',
+  })
 
-vim.keymap.set('n', '<leader>ñm', '<cmd>messages<cr>', {
-  desc = 'Show messages',
-})
-
-vim.keymap.set('n', '<leader>ñr', '<cmd>checkhealth<cr>', {
-  desc = 'Check health',
-})
+  vim.keymap.set('n', '<leader>ñr', '<cmd>checkhealth<cr>', {
+    desc = 'Check health',
+  })
 
   -- [[ Colorscheme ]]
   -- You can easily change to a different colorscheme.
@@ -484,8 +483,7 @@ vim.keymap.set('n', '<leader>ñr', '<cmd>checkhealth<cr>', {
     sections = {
       lualine_a = { 'mode' },
       lualine_b = { 'branch' },
-      lualine_c = { 'filename' },
-      lualine_d = { 'buffers' },
+      lualine_c = { function() return vim.fn.getcwd() end, 'buffers' },
       lualine_w = { 'lsp_status' },
       lualine_y = { 'progress' },
       lualine_z = { 'tabs' },
@@ -1068,11 +1066,17 @@ starter.setup {
   header = require 'custom.logo',
   items = {
     { name = 'Abrir archivo', action = 'Telescope find_files', section = '' },
+    {
+      name = 'Editar Config',
+      action = function() require('telescope.builtin').find_files { cwd = vim.fn.stdpath 'config', follow = true } end,
+      section = '',
+    },
   },
-  footer = 'Dart Frog Poison NVIM - By Bunburya Eclipse',
+  footer = function() return 'Dart Frog Poison NVIM - By Bunburya Eclipse\ncwd: ' .. vim.fn.getcwd() end,
 }
 
 vim.api.nvim_set_hl(0, 'MiniStarterHeader', { fg = '#1e90ff', bold = true })
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
+
