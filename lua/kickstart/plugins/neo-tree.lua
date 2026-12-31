@@ -7,15 +7,35 @@ vim.pack.add {
   'https://github.com/MunifTanjim/nui.nvim',
 }
 
-vim.keymap.set('n', '\\', '<Cmd>Neotree reveal<CR>', { desc = 'NeoTree reveal', silent = true })
+local M = {}
+
+function M.open_node(state)
+  local node = state.tree:get_node()
+
+  if node.type == 'directory' then
+    state.commands.toggle_node(state)
+  else
+    state.commands.open(state)
+  end
+end
+
+vim.keymap.set('n', '¡', '<Cmd>Neotree reveal<CR>', {
+  desc = 'NeoTree reveal',
+  silent = true,
+})
 
 require('neo-tree').setup {
   filesystem = {
     hijack_netrw_behavior = 'disabled',
-    window = {
-      mappings = {
-        ['\\'] = 'close_window',
-      },
+  },
+
+  window = {
+    mappings = {
+      ['¡'] = 'close_window',
+      ['l'] = M.open_node,
+      ['h'] = 'close_node',
     },
   },
 }
+
+return M

@@ -415,6 +415,7 @@ do
       { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } }, -- Enable gitsigns recommended keymaps first
       { 'gr', group = 'LSP Actions', mode = { 'n' } },
       { '<leader>ñ', group = 'Miscellaneous', mode = { 'n' } },
+      { '<leader>b', group = 'Buffers Options', mode = { 'n' } },
     },
   }
 
@@ -425,6 +426,8 @@ do
   vim.keymap.set('n', '<leader>ñr', '<cmd>checkhealth<cr>', {
     desc = 'Check health',
   })
+
+  require 'custom.keymaps.buffers'
 
   -- [[ Colorscheme ]]
   -- You can easily change to a different colorscheme.
@@ -564,6 +567,7 @@ do
   vim.keymap.set('n', '<leader>s.', builtin.oldfiles, { desc = '[S]earch Recent Files ("." for repeat)' })
   vim.keymap.set('n', '<leader>sc', builtin.commands, { desc = '[S]earch [C]ommands' })
   vim.keymap.set('n', '<leader><leader>', builtin.buffers, { desc = '[ ] Find existing buffers' })
+  vim.keymap.set('n', '<C-b>t', builtin.buffers, { desc = 'telescope buffers' })
 
   -- Add Telescope-based LSP pickers when an LSP attaches to a buffer.
   -- If you later switch picker plugins, this is where to update these mappings.
@@ -954,6 +958,16 @@ do
 
     -- Shows a signature help window while you type arguments for a function
     signature = { enabled = true },
+    cmdline = {
+      keymap = {
+        preset = 'cmdline',
+        ['<C-j>'] = { 'select_next', 'fallback' },
+        ['<C-k>'] = { 'select_prev', 'fallback' },
+      },
+      completion = {
+        ghost_text = { enabled = true },
+      },
+    },
   }
 end
 
@@ -1079,4 +1093,3 @@ vim.api.nvim_set_hl(0, 'MiniStarterHeader', { fg = '#1e90ff', bold = true })
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
-
