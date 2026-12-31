@@ -958,16 +958,6 @@ do
 
     -- Shows a signature help window while you type arguments for a function
     signature = { enabled = true },
-    cmdline = {
-      keymap = {
-        preset = 'cmdline',
-        ['<C-j>'] = { 'select_next', 'fallback' },
-        ['<C-k>'] = { 'select_prev', 'fallback' },
-      },
-      completion = {
-        ghost_text = { enabled = true },
-      },
-    },
   }
 end
 
